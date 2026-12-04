@@ -57,7 +57,9 @@ void main() {
     await root.delete();
   });
 
-  test('isProtectedPath guards system roots, subdirectories, and sensitive home paths', () {
+  test(
+      'isProtectedPath guards system roots, subdirectories, and sensitive home paths',
+      () {
     expect(isProtectedPath('/'), isTrue);
     expect(isProtectedPath('/bin'), isTrue);
     expect(isProtectedPath('/bin/sh'), isTrue);
@@ -71,7 +73,8 @@ void main() {
     expect(isProtectedPath('/Applications'), isTrue);
     expect(isProtectedPath('/Users'), isTrue);
 
-    final home = Platform.environment['HOME'] ?? Platform.environment['USERPROFILE'];
+    final home =
+        Platform.environment['HOME'] ?? Platform.environment['USERPROFILE'];
     if (home != null) {
       expect(isProtectedPath(home), isTrue);
       expect(isProtectedPath('$home/Desktop'), isTrue);
@@ -84,7 +87,8 @@ void main() {
   test('TargetCleaner dryRun does not execute destructive commands', () async {
     const fileSystem = FileSystemService();
     const process = ProcessService();
-    const targetCleaner = TargetCleaner(fileSystem: fileSystem, process: process);
+    const targetCleaner =
+        TargetCleaner(fileSystem: fileSystem, process: process);
 
     final target = CleanupTarget(
       id: 'test:command',
